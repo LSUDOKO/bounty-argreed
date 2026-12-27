@@ -1,0 +1,31 @@
+$ git rev-parse --short HEAD
+638b02e
+$ python check.py short-clusters
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.001s
+
+OK
+tests -> pass
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+bounties/short-clusters -> pass
+PASS
+exit=0
+
+$ PYTHONPATH=src python edge_cases.py   # further tests, not part of the checker
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+exit=0
+
+$ python - <<EOF   # real command lines, after the fix
+['-xvf', 'archive.tar', 'a.txt'] -> ({'extract': True, 'verbose': True, 'file': 'archive.tar'}, ['a.txt'])
+['-xvfarchive.tar']              -> ({'extract': True, 'verbose': True, 'file': 'archive.tar'}, [])
+['-xzf', 'a.tar']                -> OptionError: unknown option: -z
+['-xvf']                         -> OptionError: option -f needs a value

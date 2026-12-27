@@ -1,0 +1,95 @@
+$ git rev-parse --short HEAD
+ceecce2
+$ python check.py short-clusters
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.001s
+
+OK
+tests -> pass
+FFEEE.EE
+======================================================================
+ERROR: test_flags_then_a_value_in_the_next_argument (test_short_clusters.ShortClusters.test_flags_then_a_value_in_the_next_argument)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bounty-argreed/bounties/short-clusters/test_short_clusters.py", line 35, in test_flags_then_a_value_in_the_next_argument
+    values, rest = make().parse(["-vo", "file", "x"])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "bounty-argreed/src/argreed/parser.py", line 109, in parse
+    raise OptionError("unknown option: %s" % arg)
+argreed.parser.OptionError: unknown option: -vo
+
+======================================================================
+ERROR: test_flags_then_an_attached_value (test_short_clusters.ShortClusters.test_flags_then_an_attached_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bounty-argreed/bounties/short-clusters/test_short_clusters.py", line 30, in test_flags_then_an_attached_value
+    values, _ = make().parse(["-vofile"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "bounty-argreed/src/argreed/parser.py", line 109, in parse
+    raise OptionError("unknown option: %s" % arg)
+argreed.parser.OptionError: unknown option: -vofile
+
+======================================================================
+ERROR: test_flags_together (test_short_clusters.ShortClusters.test_flags_together)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bounty-argreed/bounties/short-clusters/test_short_clusters.py", line 18, in test_flags_together
+    values, rest = make().parse(["-ab", "x"])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "bounty-argreed/src/argreed/parser.py", line 109, in parse
+    raise OptionError("unknown option: %s" % arg)
+argreed.parser.OptionError: unknown option: -ab
+
+======================================================================
+ERROR: test_the_rest_of_the_cluster_is_the_value (test_short_clusters.ShortClusters.test_the_rest_of_the_cluster_is_the_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bounty-argreed/bounties/short-clusters/test_short_clusters.py", line 41, in test_the_rest_of_the_cluster_is_the_value
+    values, _ = make().parse(["-oab"])
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "bounty-argreed/src/argreed/parser.py", line 109, in parse
+    raise OptionError("unknown option: %s" % arg)
+argreed.parser.OptionError: unknown option: -oab
+
+======================================================================
+ERROR: test_value_attached (test_short_clusters.ShortClusters.test_value_attached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bounty-argreed/bounties/short-clusters/test_short_clusters.py", line 25, in test_value_attached
+    values, rest = make().parse(["-oout.txt", "x"])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "bounty-argreed/src/argreed/parser.py", line 109, in parse
+    raise OptionError("unknown option: %s" % arg)
+argreed.parser.OptionError: unknown option: -oout.txt
+
+======================================================================
+FAIL: test_a_value_option_at_the_end_with_nothing_after_it (test_short_clusters.ShortClusters.test_a_value_option_at_the_end_with_nothing_after_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bounty-argreed/bounties/short-clusters/test_short_clusters.py", line 54, in test_a_value_option_at_the_end_with_nothing_after_it
+    self.assertEqual(str(caught.exception), "option -o needs a value")
+AssertionError: 'unknown option: -vo' != 'option -o needs a value'
+- unknown option: -vo
++ option -o needs a value
+
+
+======================================================================
+FAIL: test_an_unknown_letter_is_named (test_short_clusters.ShortClusters.test_an_unknown_letter_is_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bounty-argreed/bounties/short-clusters/test_short_clusters.py", line 49, in test_an_unknown_letter_is_named
+    self.assertEqual(str(caught.exception), "unknown option: -x")
+AssertionError: 'unknown option: -axb' != 'unknown option: -x'
+- unknown option: -axb
+?                  - -
++ unknown option: -x
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+FAILED (failures=2, errors=5)
+bounties/short-clusters -> FAIL
+FAIL
+exit=1
