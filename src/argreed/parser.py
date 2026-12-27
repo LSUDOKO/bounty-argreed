@@ -82,6 +82,11 @@ class Parser:
         Returns `(values, rest)`: a dict with one entry per option, and the list
         of arguments that are not options. Raises OptionError for a command
         line that cannot be read.
+
+        Short options may be written together: `-vo file` and `-vofile` are
+        `-v -o file`. Flags are read letter by letter; the first option that
+        takes a value ends the cluster and takes the rest of the argument, or
+        the next argument when nothing is left.
         """
         values = self.defaults()
         rest = []
@@ -105,15 +110,22 @@ class Parser:
                     text = args.pop(0)
                 self.store(values, option, text)
             elif arg.startswith("-") and len(arg) > 1:
-                if len(arg) > 2:
-                    raise OptionError("unknown option: %s" % arg)
-                option = self.find_short(arg[1])
-                if not option.value:
-                    self.store(values, option, True)
-                    continue
-                if not args:
-                    raise OptionError("option -%s needs a value" % option.short)
-                self.store(values, option, args.pop(0))
+                # A cluster: the letters after the dash are read left to right.
+                # Flags are turned on one by one; the first value option ends
+                # the cluster and takes what is left of the argument, or the
+                # next argument when nothing is left.
+                for index in range(1, len(arg)):
+                    option = self.find_short(arg[index])
+                    if not option.value:
+                        self.store(values, option, True)
+                        continue
+                    text = arg[index + 1:]
+                    if not text:
+                        if not args:
+                            raise OptionError("option -%s needs a value" % option.short)
+                        text = args.pop(0)
+                    self.store(values, option, text)
+                    break
             else:
                 rest.append(arg)
         return values, rest
